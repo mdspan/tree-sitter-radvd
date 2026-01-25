@@ -1,0 +1,32 @@
+[package]
+name = "tree-sitter-radvd"
+description = "radvd.conf grammar for tree-sitter"
+version = "0.1.0"
+authors = ["mdspan <256296755+mdspan@users.noreply.github.com>"]
+license = "MIT"
+keywords = ["incremental", "parsing", "tree-sitter", "radvd"]
+categories = ["parser-implementations", "parsing", "text-editors"]
+repository = "https://github.com/mdspan/tree-sitter-radvd"
+edition = "2021"
+autoexamples = false
+
+build = "bindings/rust/build.rs"
+include = [
+  "bindings/rust/*",
+  "grammar.js",
+  "queries/*",
+  "src/*",
+  "tree-sitter.json",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.25.10"

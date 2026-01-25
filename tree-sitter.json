@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "radvd",
+      "camelcase": "Radvd",
+      "scope": "source.radvd",
+      "path": ".",
+      "file-types": [
+        "radvd",
+        "radvd.conf"
+      ],
+      "highlights": [
+        "queries/highlights.scm"
+      ],
+      "injection-regex": "^radvd$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "radvd.conf grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "mdspan",
+        "email": "256296755+mdspan@users.noreply.github.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/mdspan/tree-sitter-radvd"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}
