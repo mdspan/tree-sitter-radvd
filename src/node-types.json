@@ -1,5 +1,77 @@
 [
   {
+    "type": "boolean",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "interface",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "interface_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "interface_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "decimal",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "preference",
+            "named": true
+          },
+          {
+            "type": "signed_number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "preference",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -9,15 +81,171 @@
       "required": false,
       "types": [
         {
-          "type": "comment",
+          "type": "interface",
           "named": true
         }
       ]
     }
   },
   {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": "AdvCaptivePortalAPI",
+    "named": false
+  },
+  {
+    "type": "AdvCurHopLimit",
+    "named": false
+  },
+  {
+    "type": "AdvDefaultLifetime",
+    "named": false
+  },
+  {
+    "type": "AdvDefaultPreference",
+    "named": false
+  },
+  {
+    "type": "AdvHomeAgentFlag",
+    "named": false
+  },
+  {
+    "type": "AdvHomeAgentInfo",
+    "named": false
+  },
+  {
+    "type": "AdvIntervalOpt",
+    "named": false
+  },
+  {
+    "type": "AdvLinkMTU",
+    "named": false
+  },
+  {
+    "type": "AdvManagedFlag",
+    "named": false
+  },
+  {
+    "type": "AdvMobRtrSupportFlag",
+    "named": false
+  },
+  {
+    "type": "AdvOtherConfigFlag",
+    "named": false
+  },
+  {
+    "type": "AdvRAMTU",
+    "named": false
+  },
+  {
+    "type": "AdvRASolicitedUnicast",
+    "named": false
+  },
+  {
+    "type": "AdvReachableTime",
+    "named": false
+  },
+  {
+    "type": "AdvRetransTimer",
+    "named": false
+  },
+  {
+    "type": "AdvSendAdvert",
+    "named": false
+  },
+  {
+    "type": "AdvSourceLLAddress",
+    "named": false
+  },
+  {
+    "type": "HomeAgentLifetime",
+    "named": false
+  },
+  {
+    "type": "HomeAgentPreference",
+    "named": false
+  },
+  {
+    "type": "IgnoreIfMissing",
+    "named": false
+  },
+  {
+    "type": "MaxRtrAdvInterval",
+    "named": false
+  },
+  {
+    "type": "MinDelayBetweenRAs",
+    "named": false
+  },
+  {
+    "type": "MinRtrAdvInterval",
+    "named": false
+  },
+  {
+    "type": "RemoveAdvOnExit",
+    "named": false
+  },
+  {
+    "type": "UnicastOnly",
+    "named": false
+  },
+  {
+    "type": "UnrestrictedUnicast",
+    "named": false
+  },
+  {
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "decimal",
+    "named": true
+  },
+  {
+    "type": "high",
+    "named": false
+  },
+  {
+    "type": "interface",
+    "named": false
+  },
+  {
+    "type": "low",
+    "named": false
+  },
+  {
+    "type": "medium",
+    "named": false
+  },
+  {
+    "type": "number",
+    "named": true
+  },
+  {
+    "type": "off",
+    "named": false
+  },
+  {
+    "type": "on",
+    "named": false
+  },
+  {
+    "type": "signed_number",
+    "named": true
+  },
+  {
+    "type": "string",
+    "named": true
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
+    "named": false
   }
 ]
