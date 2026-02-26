@@ -1,5 +1,21 @@
 [
   {
+    "type": "auto_ignore_prefixes",
+    "named": true,
+    "fields": {
+      "prefix": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_prefix",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "boolean",
     "named": true,
     "fields": {}
@@ -24,7 +40,23 @@
       "required": false,
       "types": [
         {
+          "type": "auto_ignore_prefixes",
+          "named": true
+        },
+        {
           "type": "interface_option",
+          "named": true
+        },
+        {
+          "type": "nat64_prefix",
+          "named": true
+        },
+        {
+          "type": "prefix",
+          "named": true
+        },
+        {
+          "type": "route",
           "named": true
         }
       ]
@@ -67,9 +99,189 @@
     }
   },
   {
+    "type": "ipv6_prefix",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_address",
+            "named": true
+          }
+        ]
+      },
+      "length": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "nat64_prefix",
+    "named": true,
+    "fields": {
+      "prefix": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_prefix",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "nat64_prefix_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "nat64_prefix_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "preference",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "prefix",
+    "named": true,
+    "fields": {
+      "prefix": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_prefix",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "prefix_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "prefix_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "infinity",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "route",
+    "named": true,
+    "fields": {
+      "prefix": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_prefix",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "route_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "route_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "infinity",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "preference",
+            "named": true
+          },
+          {
+            "type": "signed_number",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "source_file",
@@ -88,7 +300,15 @@
     }
   },
   {
+    "type": "/",
+    "named": false
+  },
+  {
     "type": ";",
+    "named": false
+  },
+  {
+    "type": "AdvAutonomous",
     "named": false
   },
   {
@@ -132,7 +352,15 @@
     "named": false
   },
   {
+    "type": "AdvOnLink",
+    "named": false
+  },
+  {
     "type": "AdvOtherConfigFlag",
+    "named": false
+  },
+  {
+    "type": "AdvPreferredLifetime",
     "named": false
   },
   {
@@ -152,11 +380,43 @@
     "named": false
   },
   {
+    "type": "AdvRouteLifetime",
+    "named": false
+  },
+  {
+    "type": "AdvRoutePreference",
+    "named": false
+  },
+  {
+    "type": "AdvRouterAddr",
+    "named": false
+  },
+  {
     "type": "AdvSendAdvert",
     "named": false
   },
   {
     "type": "AdvSourceLLAddress",
+    "named": false
+  },
+  {
+    "type": "AdvValidLifetime",
+    "named": false
+  },
+  {
+    "type": "Base6Interface",
+    "named": false
+  },
+  {
+    "type": "Base6to4Interface",
+    "named": false
+  },
+  {
+    "type": "DecrementLifetimes",
+    "named": false
+  },
+  {
+    "type": "DeprecatePrefix",
     "named": false
   },
   {
@@ -188,11 +448,19 @@
     "named": false
   },
   {
+    "type": "RemoveRoute",
+    "named": false
+  },
+  {
     "type": "UnicastOnly",
     "named": false
   },
   {
     "type": "UnrestrictedUnicast",
+    "named": false
+  },
+  {
+    "type": "autoignoreprefixes",
     "named": false
   },
   {
@@ -209,8 +477,16 @@
     "named": false
   },
   {
+    "type": "infinity",
+    "named": true
+  },
+  {
     "type": "interface",
     "named": false
+  },
+  {
+    "type": "ipv6_address",
+    "named": true
   },
   {
     "type": "low",
@@ -218,6 +494,10 @@
   },
   {
     "type": "medium",
+    "named": false
+  },
+  {
+    "type": "nat64prefix",
     "named": false
   },
   {
@@ -230,6 +510,14 @@
   },
   {
     "type": "on",
+    "named": false
+  },
+  {
+    "type": "prefix",
+    "named": false
+  },
+  {
+    "type": "route",
     "named": false
   },
   {

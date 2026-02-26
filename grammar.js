@@ -7,6 +7,15 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const HEX = "[0-9a-fA-F]{1,4}";
+
+const IPV6 = "(?:" + [
+  `${HEX}:(?:${HEX}:)*(?::${HEX})+`,
+  `${HEX}(?::${HEX})*::`,
+  `(?:${HEX}:){7}${HEX}`,
+  "::",
+].join("|") + ")";
+
 const UNQUOTED_STRING = /[a-zA-Z0-9`~!@#$%^&*()_+=:\[\]<>,.?\\-]+/;
 const QUOTED_STRING = /L?"(\\.|[^\\"])*"/;
 
@@ -33,7 +42,13 @@ module.exports = grammar({
       ";",
     ),
 
-    _interface_item: $ => $.interface_option,
+    _interface_item: $ => choice(
+      $.interface_option,
+      $.auto_ignore_prefixes,
+      $.nat64_prefix,
+      $.prefix,
+      $.route,
+    ),
 
     interface_option: $ => seq(choice(
       setting("MinRtrAdvInterval", $._interval),
@@ -64,11 +79,75 @@ module.exports = grammar({
       setting("AdvCaptivePortalAPI", $.string),
     ), ";"),
 
+    auto_ignore_prefixes: $ => seq(
+      "autoignoreprefixes",
+      "{",
+      repeat1(seq(field("prefix", $.ipv6_prefix), ";")),
+      "}",
+      ";",
+    ),
+
+    nat64_prefix: $ => seq(
+      "nat64prefix",
+      field("prefix", $.ipv6_prefix),
+      optional(seq("{", repeat($.nat64_prefix_option), "}")),
+      ";",
+    ),
+
+    nat64_prefix_option: $ => seq(
+      setting("AdvValidLifetime", $.number),
+      ";",
+    ),
+
+    prefix: $ => seq(
+      "prefix",
+      field("prefix", $.ipv6_prefix),
+      optional(seq("{", repeat($.prefix_option), "}")),
+      ";",
+    ),
+
+    prefix_option: $ => seq(choice(
+      setting("AdvOnLink", $.boolean),
+      setting("AdvAutonomous", $.boolean),
+      setting("AdvRouterAddr", $.boolean),
+      setting("DeprecatePrefix", $.boolean),
+      setting("DecrementLifetimes", $.boolean),
+      setting("AdvValidLifetime", $._lifetime),
+      setting("AdvPreferredLifetime", $._lifetime),
+      setting("Base6Interface", $.string),
+      setting("Base6to4Interface", $.string),
+    ), ";"),
+
+    route: $ => seq(
+      "route",
+      field("prefix", $.ipv6_prefix),
+      "{",
+      repeat($.route_option),
+      "}",
+      ";",
+    ),
+
+    route_option: $ => seq(choice(
+      setting("AdvRoutePreference", $._preference),
+      setting("AdvRouteLifetime", $._lifetime),
+      setting("RemoveRoute", $.boolean),
+    ), ";"),
+
     _interval: $ => choice($.number, $.decimal),
+
+    _lifetime: $ => choice($.number, $.infinity),
 
     // radvd itself only lexes `low`, `medium`, `high` and negative numbers here;
     // a plain `1` is a syntax error there, which is too surprising to reproduce
     _preference: $ => choice($.signed_number, $.preference),
+
+    ipv6_address: _ => new RegExp(IPV6),
+
+    ipv6_prefix: $ => seq(
+      field("address", $.ipv6_address),
+      "/",
+      field("length", $.number),
+    ),
 
     string: _ => token(choice(UNQUOTED_STRING, QUOTED_STRING)),
 
@@ -81,6 +160,8 @@ module.exports = grammar({
     boolean: _ => choice("on", "off"),
 
     preference: _ => choice("low", "medium", "high"),
+
+    infinity: _ => "infinity",
 
     comment: _ => token(/#.*/),
   },
