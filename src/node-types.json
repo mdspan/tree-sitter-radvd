@@ -21,6 +21,56 @@
     "fields": {}
   },
   {
+    "type": "dnssl",
+    "named": true,
+    "fields": {
+      "suffix": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "dnssl_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dnssl_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "infinity",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "interface",
     "named": true,
     "fields": {
@@ -44,6 +94,10 @@
           "named": true
         },
         {
+          "type": "dnssl",
+          "named": true
+        },
+        {
           "type": "interface_option",
           "named": true
         },
@@ -53,6 +107,10 @@
         },
         {
           "type": "prefix",
+          "named": true
+        },
+        {
+          "type": "rdnss",
           "named": true
         },
         {
@@ -226,6 +284,56 @@
     }
   },
   {
+    "type": "rdnss",
+    "named": true,
+    "fields": {
+      "server": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_address",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "rdnss_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "rdnss_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "infinity",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "route",
     "named": true,
     "fields": {
@@ -320,6 +428,10 @@
     "named": false
   },
   {
+    "type": "AdvDNSSLLifetime",
+    "named": false
+  },
+  {
     "type": "AdvDefaultLifetime",
     "named": false
   },
@@ -372,6 +484,18 @@
     "named": false
   },
   {
+    "type": "AdvRDNSSLifetime",
+    "named": false
+  },
+  {
+    "type": "AdvRDNSSOpen",
+    "named": false
+  },
+  {
+    "type": "AdvRDNSSPreference",
+    "named": false
+  },
+  {
     "type": "AdvReachableTime",
     "named": false
   },
@@ -412,11 +536,23 @@
     "named": false
   },
   {
+    "type": "DNSSL",
+    "named": false
+  },
+  {
     "type": "DecrementLifetimes",
     "named": false
   },
   {
     "type": "DeprecatePrefix",
+    "named": false
+  },
+  {
+    "type": "FlushDNSSL",
+    "named": false
+  },
+  {
+    "type": "FlushRDNSS",
     "named": false
   },
   {
@@ -441,6 +577,10 @@
   },
   {
     "type": "MinRtrAdvInterval",
+    "named": false
+  },
+  {
+    "type": "RDNSS",
     "named": false
   },
   {

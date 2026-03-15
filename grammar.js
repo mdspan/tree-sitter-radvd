@@ -48,6 +48,8 @@ module.exports = grammar({
       $.nat64_prefix,
       $.prefix,
       $.route,
+      $.rdnss,
+      $.dnssl,
     ),
 
     interface_option: $ => seq(choice(
@@ -131,6 +133,36 @@ module.exports = grammar({
       setting("AdvRoutePreference", $._preference),
       setting("AdvRouteLifetime", $._lifetime),
       setting("RemoveRoute", $.boolean),
+    ), ";"),
+
+    rdnss: $ => seq(
+      "RDNSS",
+      repeat1(field("server", $.ipv6_address)),
+      "{",
+      repeat($.rdnss_option),
+      "}",
+      ";",
+    ),
+
+    rdnss_option: $ => seq(choice(
+      setting("AdvRDNSSPreference", $.number),
+      setting("AdvRDNSSOpen", $.boolean),
+      setting("AdvRDNSSLifetime", $._lifetime),
+      setting("FlushRDNSS", $.boolean),
+    ), ";"),
+
+    dnssl: $ => seq(
+      "DNSSL",
+      repeat1(field("suffix", $.string)),
+      "{",
+      repeat($.dnssl_option),
+      "}",
+      ";",
+    ),
+
+    dnssl_option: $ => seq(choice(
+      setting("AdvDNSSLLifetime", $._lifetime),
+      setting("FlushDNSSL", $.boolean),
     ), ";"),
 
     _interval: $ => choice($.number, $.decimal),
