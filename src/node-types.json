@@ -1,5 +1,51 @@
 [
   {
+    "type": "abro",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_address",
+            "named": true
+          },
+          {
+            "type": "ipv6_prefix",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "abro_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "abro_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "auto_ignore_prefixes",
     "named": true,
     "fields": {
@@ -19,6 +65,26 @@
     "type": "boolean",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "clients",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_address",
+            "named": true
+          },
+          {
+            "type": "negated_ipv6_address",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "dnssl",
@@ -90,7 +156,15 @@
       "required": false,
       "types": [
         {
+          "type": "abro",
+          "named": true
+        },
+        {
           "type": "auto_ignore_prefixes",
+          "named": true
+        },
+        {
+          "type": "clients",
           "named": true
         },
         {
@@ -102,11 +176,19 @@
           "named": true
         },
         {
+          "type": "lowpanco",
+          "named": true
+        },
+        {
           "type": "nat64_prefix",
           "named": true
         },
         {
           "type": "prefix",
+          "named": true
+        },
+        {
+          "type": "ra_src_address",
           "named": true
         },
         {
@@ -174,6 +256,41 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "lowpanco",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "lowpanco_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lowpanco_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
           {
             "type": "number",
             "named": true
@@ -277,6 +394,22 @@
           },
           {
             "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "ra_src_address",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv6_address",
             "named": true
           }
         ]
@@ -424,6 +557,18 @@
     "named": false
   },
   {
+    "type": "AdvContextCompressionFlag",
+    "named": false
+  },
+  {
+    "type": "AdvContextID",
+    "named": false
+  },
+  {
+    "type": "AdvContextLength",
+    "named": false
+  },
+  {
     "type": "AdvCurHopLimit",
     "named": false
   },
@@ -449,6 +594,10 @@
   },
   {
     "type": "AdvIntervalOpt",
+    "named": false
+  },
+  {
+    "type": "AdvLifeTime",
     "named": false
   },
   {
@@ -481,6 +630,10 @@
   },
   {
     "type": "AdvRASolicitedUnicast",
+    "named": false
+  },
+  {
+    "type": "AdvRASrcAddress",
     "named": false
   },
   {
@@ -525,6 +678,14 @@
   },
   {
     "type": "AdvValidLifetime",
+    "named": false
+  },
+  {
+    "type": "AdvVersionHigh",
+    "named": false
+  },
+  {
+    "type": "AdvVersionLow",
     "named": false
   },
   {
@@ -600,7 +761,15 @@
     "named": false
   },
   {
+    "type": "abro",
+    "named": false
+  },
+  {
     "type": "autoignoreprefixes",
+    "named": false
+  },
+  {
+    "type": "clients",
     "named": false
   },
   {
@@ -633,12 +802,20 @@
     "named": false
   },
   {
+    "type": "lowpanco",
+    "named": false
+  },
+  {
     "type": "medium",
     "named": false
   },
   {
     "type": "nat64prefix",
     "named": false
+  },
+  {
+    "type": "negated_ipv6_address",
+    "named": true
   },
   {
     "type": "number",

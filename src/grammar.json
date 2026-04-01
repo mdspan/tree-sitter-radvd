@@ -55,6 +55,14 @@
         },
         {
           "type": "SYMBOL",
+          "name": "clients"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ra_src_address"
+        },
+        {
+          "type": "SYMBOL",
           "name": "auto_ignore_prefixes"
         },
         {
@@ -76,6 +84,14 @@
         {
           "type": "SYMBOL",
           "name": "dnssl"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "lowpanco"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abro"
         }
       ]
     },
@@ -528,6 +544,97 @@
               ]
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "clients": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "clients"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "address",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "ipv6_address"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "negated_ipv6_address"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ";"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "ra_src_address": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "AdvRASrcAddress"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "address",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "ipv6_address"
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ";"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         },
         {
           "type": "STRING",
@@ -1176,6 +1283,226 @@
         }
       ]
     },
+    "lowpanco": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "lowpanco"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "lowpanco_option"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "lowpanco_option": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvContextLength"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvContextID"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvLifeTime"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvContextCompressionFlag"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "boolean"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "abro": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "abro"
+        },
+        {
+          "type": "FIELD",
+          "name": "address",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "ipv6_prefix"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "ipv6_address"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "abro_option"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "abro_option": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvVersionLow"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvVersionHigh"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "AdvValidLifetime"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "number"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
     "_interval": {
       "type": "CHOICE",
       "members": [
@@ -1218,6 +1545,22 @@
     "ipv6_address": {
       "type": "PATTERN",
       "value": "(?:[0-9a-fA-F]{1,4}:(?:[0-9a-fA-F]{1,4}:)*(?::[0-9a-fA-F]{1,4})+|[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4})*::|(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::)"
+    },
+    "negated_ipv6_address": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "!"
+          },
+          {
+            "type": "PATTERN",
+            "value": "(?:[0-9a-fA-F]{1,4}:(?:[0-9a-fA-F]{1,4}:)*(?::[0-9a-fA-F]{1,4})+|[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4})*::|(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::)"
+          }
+        ]
+      }
     },
     "ipv6_prefix": {
       "type": "SEQ",

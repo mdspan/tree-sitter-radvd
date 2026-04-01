@@ -44,12 +44,16 @@ module.exports = grammar({
 
     _interface_item: $ => choice(
       $.interface_option,
+      $.clients,
+      $.ra_src_address,
       $.auto_ignore_prefixes,
       $.nat64_prefix,
       $.prefix,
       $.route,
       $.rdnss,
       $.dnssl,
+      $.lowpanco,
+      $.abro,
     ),
 
     interface_option: $ => seq(choice(
@@ -80,6 +84,25 @@ module.exports = grammar({
       setting("AdvRASolicitedUnicast", $.boolean),
       setting("AdvCaptivePortalAPI", $.string),
     ), ";"),
+
+    clients: $ => seq(
+      "clients",
+      "{",
+      repeat1(seq(
+        field("address", choice($.ipv6_address, $.negated_ipv6_address)),
+        ";",
+      )),
+      "}",
+      ";",
+    ),
+
+    ra_src_address: $ => seq(
+      "AdvRASrcAddress",
+      "{",
+      repeat1(seq(field("address", $.ipv6_address), ";")),
+      "}",
+      ";",
+    ),
 
     auto_ignore_prefixes: $ => seq(
       "autoignoreprefixes",
@@ -165,6 +188,36 @@ module.exports = grammar({
       setting("FlushDNSSL", $.boolean),
     ), ";"),
 
+    lowpanco: $ => seq(
+      "lowpanco",
+      "{",
+      repeat($.lowpanco_option),
+      "}",
+      ";",
+    ),
+
+    lowpanco_option: $ => seq(choice(
+      setting("AdvContextLength", $.number),
+      setting("AdvContextID", $.number),
+      setting("AdvLifeTime", $.number),
+      setting("AdvContextCompressionFlag", $.boolean),
+    ), ";"),
+
+    abro: $ => seq(
+      "abro",
+      field("address", choice($.ipv6_prefix, $.ipv6_address)),
+      "{",
+      repeat($.abro_option),
+      "}",
+      ";",
+    ),
+
+    abro_option: $ => seq(choice(
+      setting("AdvVersionLow", $.number),
+      setting("AdvVersionHigh", $.number),
+      setting("AdvValidLifetime", $.number),
+    ), ";"),
+
     _interval: $ => choice($.number, $.decimal),
 
     _lifetime: $ => choice($.number, $.infinity),
@@ -174,6 +227,8 @@ module.exports = grammar({
     _preference: $ => choice($.signed_number, $.preference),
 
     ipv6_address: _ => new RegExp(IPV6),
+
+    negated_ipv6_address: _ => token(seq("!", new RegExp(IPV6))),
 
     ipv6_prefix: $ => seq(
       field("address", $.ipv6_address),
