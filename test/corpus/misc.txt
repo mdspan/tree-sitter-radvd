@@ -1,0 +1,135 @@
+==================
+Clients
+==================
+
+interface eth0 {
+    clients {
+        2001:db8::1;
+        fe80::1234:5678:9abc:def0;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (clients
+      address: (ipv6_address)
+      address: (ipv6_address))))
+
+==================
+Negated clients
+==================
+
+interface eth0 {
+    clients {
+        !2001:db8::1;
+        2001:db8::2;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (clients
+      address: (negated_ipv6_address)
+      address: (ipv6_address))))
+
+==================
+AdvRASrcAddress
+==================
+
+interface eth0 {
+    AdvRASrcAddress {
+        fe80::1;
+        fe80::2;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (ra_src_address
+      address: (ipv6_address)
+      address: (ipv6_address))))
+
+==================
+lowpanco
+==================
+
+interface eth0 {
+    lowpanco {
+        AdvContextLength 64;
+        AdvContextID 1;
+        AdvLifeTime 10;
+        AdvContextCompressionFlag on;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (lowpanco
+      (lowpanco_option
+        value: (number))
+      (lowpanco_option
+        value: (number))
+      (lowpanco_option
+        value: (number))
+      (lowpanco_option
+        value: (boolean)))))
+
+==================
+abro
+==================
+
+interface eth0 {
+    abro 2001:db8::1 {
+        AdvVersionLow 10;
+        AdvVersionHigh 2;
+        AdvValidLifetime 600;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (abro
+      address: (ipv6_address)
+      (abro_option
+        value: (number))
+      (abro_option
+        value: (number))
+      (abro_option
+        value: (number)))))
+
+==================
+abro with the deprecated prefix form
+==================
+
+interface eth0 {
+    abro 2001:db8::1/64 {
+        AdvVersionLow 10;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (abro
+      address: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (abro_option
+        value: (number)))))

@@ -1,0 +1,185 @@
+==================
+Prefix with settings
+==================
+
+interface eth0 {
+    prefix 2001:db8:1:2::/64 {
+        AdvOnLink on;
+        AdvAutonomous on;
+        AdvRouterAddr off;
+        DeprecatePrefix off;
+        DecrementLifetimes off;
+        AdvValidLifetime 86400;
+        AdvPreferredLifetime 14400;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (prefix_option
+        value: (boolean))
+      (prefix_option
+        value: (boolean))
+      (prefix_option
+        value: (boolean))
+      (prefix_option
+        value: (boolean))
+      (prefix_option
+        value: (boolean))
+      (prefix_option
+        value: (number))
+      (prefix_option
+        value: (number)))))
+
+==================
+Infinite lifetimes
+==================
+
+interface eth0 {
+    prefix 2001:db8::/64 {
+        AdvValidLifetime infinity;
+        AdvPreferredLifetime infinity;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (prefix_option
+        value: (infinity))
+      (prefix_option
+        value: (infinity)))))
+
+==================
+Base interfaces
+==================
+
+interface eth0 {
+    prefix ::/64 {
+        Base6Interface eth1;
+        Base6to4Interface eth2;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (prefix_option
+        value: (string))
+      (prefix_option
+        value: (string)))))
+
+==================
+Prefix without a body
+==================
+
+interface eth0 {
+    prefix 2001:db8::/64;
+    prefix 2001:db8:1::/64 {};
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number)))
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number)))))
+
+==================
+Space around the slash
+==================
+
+interface eth0 {
+    prefix 2001:db8:: / 64 {
+        AdvOnLink on;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (prefix_option
+        value: (boolean)))))
+
+==================
+nat64prefix
+==================
+
+interface eth0 {
+    nat64prefix 64:ff9b::/96 {
+        AdvValidLifetime 600;
+    };
+    nat64prefix 64:ff9b:1::/96;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (nat64_prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (nat64_prefix_option
+        value: (number)))
+    (nat64_prefix
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number)))))
+
+==================
+autoignoreprefixes
+==================
+
+interface eth0 {
+    autoignoreprefixes {
+        fe80::/10;
+        2001:db8:dead:beef::/64;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (auto_ignore_prefixes
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number)))))

@@ -1,0 +1,89 @@
+==================
+Route with settings
+==================
+
+interface eth0 {
+    route 2001:db8:beef::/48 {
+        AdvRoutePreference high;
+        AdvRouteLifetime 3600;
+        RemoveRoute on;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (route
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (route_option
+        value: (preference))
+      (route_option
+        value: (number))
+      (route_option
+        value: (boolean)))))
+
+==================
+Default route
+==================
+
+interface eth0 {
+    route ::/0 {
+        AdvRouteLifetime infinity;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (route
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (route_option
+        value: (infinity)))))
+
+==================
+Numeric route preference
+==================
+
+interface eth0 {
+    route 2001:db8::/64 {
+        AdvRoutePreference -1;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (route
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number))
+      (route_option
+        value: (signed_number)))))
+
+==================
+Empty route body
+==================
+
+interface eth0 {
+    route 2001:db8::/64 {};
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (route
+      prefix: (ipv6_prefix
+        address: (ipv6_address)
+        length: (number)))))

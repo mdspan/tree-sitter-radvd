@@ -1,0 +1,215 @@
+==================
+Empty interface
+==================
+
+interface eth0 {
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)))
+
+==================
+Numeric settings
+==================
+
+interface eth0 {
+    MinRtrAdvInterval 3;
+    MaxRtrAdvInterval 10;
+    AdvLinkMTU 1500;
+    AdvReachableTime 0;
+    AdvRetransTimer 0;
+    AdvCurHopLimit 64;
+    AdvDefaultLifetime 1800;
+    HomeAgentPreference 0;
+    HomeAgentLifetime 1800;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))
+    (interface_option
+      value: (number))))
+
+==================
+Decimal intervals
+==================
+
+interface eth0 {
+    MinRtrAdvInterval 0.07;
+    MaxRtrAdvInterval 0.5;
+    MinDelayBetweenRAs 3.0;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (decimal))
+    (interface_option
+      value: (decimal))
+    (interface_option
+      value: (decimal))))
+
+==================
+On/off settings
+==================
+
+interface eth0 {
+    IgnoreIfMissing on;
+    AdvSendAdvert on;
+    AdvManagedFlag off;
+    AdvOtherConfigFlag off;
+    AdvSourceLLAddress on;
+    AdvIntervalOpt off;
+    AdvHomeAgentInfo off;
+    AdvHomeAgentFlag off;
+    AdvMobRtrSupportFlag off;
+    RemoveAdvOnExit on;
+    UnicastOnly off;
+    UnrestrictedUnicast off;
+    AdvRASolicitedUnicast off;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))
+    (interface_option
+      value: (boolean))))
+
+==================
+Router preference
+==================
+
+interface eth0 {
+    AdvDefaultPreference low;
+    AdvDefaultPreference medium;
+    AdvDefaultPreference high;
+    AdvDefaultPreference -1;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (preference))
+    (interface_option
+      value: (preference))
+    (interface_option
+      value: (preference))
+    (interface_option
+      value: (signed_number))))
+
+==================
+Captive portal URL
+==================
+
+interface eth0 {
+    AdvCaptivePortalAPI "https://example.com/portal";
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (string))))
+
+==================
+Comments
+==================
+
+# above the interface
+interface eth0 { # after the brace
+    # on its own line
+    AdvSendAdvert on; # after a setting
+};
+# below the interface
+
+---
+
+(source_file
+  (comment)
+  (interface
+    name: (string)
+    (comment)
+    (comment)
+    (interface_option
+      value: (boolean))
+    (comment))
+  (comment))
+
+==================
+Several interfaces
+==================
+
+interface eth0 {
+    AdvSendAdvert on;
+};
+
+interface eth1 {
+    AdvSendAdvert off;
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (interface_option
+      value: (boolean)))
+  (interface
+    name: (string)
+    (interface_option
+      value: (boolean))))

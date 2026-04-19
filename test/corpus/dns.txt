@@ -1,0 +1,93 @@
+==================
+RDNSS
+==================
+
+interface eth0 {
+    RDNSS 2001:db8::1 2001:db8::2 2001:db8::3 {
+        AdvRDNSSPreference 8;
+        AdvRDNSSOpen off;
+        AdvRDNSSLifetime 1200;
+        FlushRDNSS on;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (rdnss
+      server: (ipv6_address)
+      server: (ipv6_address)
+      server: (ipv6_address)
+      (rdnss_option
+        value: (number))
+      (rdnss_option
+        value: (boolean))
+      (rdnss_option
+        value: (number))
+      (rdnss_option
+        value: (boolean)))))
+
+==================
+RDNSS with an infinite lifetime
+==================
+
+interface eth0 {
+    RDNSS fe80::1 {
+        AdvRDNSSLifetime infinity;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (rdnss
+      server: (ipv6_address)
+      (rdnss_option
+        value: (infinity)))))
+
+==================
+DNSSL
+==================
+
+interface eth0 {
+    DNSSL example.com corp.example.com {
+        AdvDNSSLLifetime 1200;
+        FlushDNSSL off;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (dnssl
+      suffix: (string)
+      suffix: (string)
+      (dnssl_option
+        value: (number))
+      (dnssl_option
+        value: (boolean)))))
+
+==================
+Empty DNS bodies
+==================
+
+interface eth0 {
+    RDNSS 2001:db8::1 {};
+    DNSSL example.com {};
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (rdnss
+      server: (ipv6_address))
+    (dnssl
+      suffix: (string))))
