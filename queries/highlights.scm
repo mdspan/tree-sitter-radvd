@@ -1,0 +1,96 @@
+[
+  "interface"
+  "clients"
+  "AdvRASrcAddress"
+  "autoignoreprefixes"
+  "nat64prefix"
+  "prefix"
+  "route"
+  "RDNSS"
+  "DNSSL"
+  "lowpanco"
+  "abro"
+] @keyword
+
+[
+  "MinRtrAdvInterval"
+  "MaxRtrAdvInterval"
+  "MinDelayBetweenRAs"
+  "AdvLinkMTU"
+  "AdvRAMTU"
+  "AdvReachableTime"
+  "AdvRetransTimer"
+  "AdvCurHopLimit"
+  "AdvDefaultLifetime"
+  "AdvDefaultPreference"
+  "HomeAgentPreference"
+  "HomeAgentLifetime"
+  "IgnoreIfMissing"
+  "AdvSendAdvert"
+  "AdvManagedFlag"
+  "AdvOtherConfigFlag"
+  "AdvSourceLLAddress"
+  "AdvIntervalOpt"
+  "AdvHomeAgentInfo"
+  "AdvHomeAgentFlag"
+  "AdvMobRtrSupportFlag"
+  "RemoveAdvOnExit"
+  "UnicastOnly"
+  "UnrestrictedUnicast"
+  "AdvRASolicitedUnicast"
+  "AdvCaptivePortalAPI"
+  "AdvOnLink"
+  "AdvAutonomous"
+  "AdvRouterAddr"
+  "DeprecatePrefix"
+  "DecrementLifetimes"
+  "AdvValidLifetime"
+  "AdvPreferredLifetime"
+  "Base6Interface"
+  "Base6to4Interface"
+  "AdvRoutePreference"
+  "AdvRouteLifetime"
+  "RemoveRoute"
+  "AdvRDNSSPreference"
+  "AdvRDNSSOpen"
+  "AdvRDNSSLifetime"
+  "FlushRDNSS"
+  "AdvDNSSLLifetime"
+  "FlushDNSSL"
+  "AdvContextLength"
+  "AdvContextID"
+  "AdvLifeTime"
+  "AdvContextCompressionFlag"
+  "AdvVersionLow"
+  "AdvVersionHigh"
+] @property
+
+(ipv6_address) @constant
+(negated_ipv6_address) @constant
+
+(number) @number
+(signed_number) @number
+(decimal) @float
+
+[
+  (boolean)
+  (preference)
+  (infinity)
+] @constant.builtin
+
+(string) @string
+
+; wins over (string) above, since a later pattern takes precedence
+(interface name: (string) @variable)
+
+(comment) @comment
+
+[
+  "{"
+  "}"
+] @punctuation.bracket
+
+[
+  ";"
+  "/"
+] @punctuation.delimiter
