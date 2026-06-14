@@ -57,7 +57,7 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-radvd.pc"
 install(TARGETS tree-sitter-radvd
         LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
 
-file(GLOB QUERIES queries/*.scm)
+file(GLOB QUERIES queries/radvd/*.scm)
 install(FILES ${QUERIES}
         DESTINATION "${CMAKE_INSTALL_DATADIR}/tree-sitter/queries/radvd")
 

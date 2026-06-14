@@ -11,7 +11,7 @@
         "radvd.conf"
       ],
       "highlights": [
-        "queries/highlights.scm"
+        "queries/radvd/highlights.scm"
       ],
       "injection-regex": "^radvd$"
     }

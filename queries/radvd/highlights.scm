@@ -70,10 +70,11 @@
 
 (number) @number
 (signed_number) @number
-(decimal) @float
+(decimal) @number.float
+
+(boolean) @boolean
 
 [
-  (boolean)
   (preference)
   (infinity)
 ] @constant.builtin
