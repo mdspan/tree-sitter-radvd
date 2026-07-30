@@ -42,6 +42,7 @@
   "AdvOnLink"
   "AdvAutonomous"
   "AdvRouterAddr"
+  "AdvDHCPv6PDPreferred"
   "DeprecatePrefix"
   "DecrementLifetimes"
   "AdvValidLifetime"

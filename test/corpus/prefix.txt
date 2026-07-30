@@ -7,6 +7,7 @@ interface eth0 {
         AdvOnLink on;
         AdvAutonomous on;
         AdvRouterAddr off;
+        AdvDHCPv6PDPreferred off;
         DeprecatePrefix off;
         DecrementLifetimes off;
         AdvValidLifetime 86400;
@@ -23,6 +24,8 @@ interface eth0 {
       prefix: (ipv6_prefix
         address: (ipv6_address)
         length: (number))
+      (prefix_option
+        value: (boolean))
       (prefix_option
         value: (boolean))
       (prefix_option

@@ -869,6 +869,23 @@
               "members": [
                 {
                   "type": "STRING",
+                  "value": "AdvDHCPv6PDPreferred"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
                   "value": "DeprecatePrefix"
                 },
                 {

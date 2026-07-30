@@ -573,6 +573,10 @@
     "named": false
   },
   {
+    "type": "AdvDHCPv6PDPreferred",
+    "named": false
+  },
+  {
     "type": "AdvDNSSLLifetime",
     "named": false
   },

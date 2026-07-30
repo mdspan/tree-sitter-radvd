@@ -135,6 +135,7 @@ module.exports = grammar({
       setting("AdvOnLink", $.boolean),
       setting("AdvAutonomous", $.boolean),
       setting("AdvRouterAddr", $.boolean),
+      setting("AdvDHCPv6PDPreferred", $.boolean),
       setting("DeprecatePrefix", $.boolean),
       setting("DecrementLifetimes", $.boolean),
       setting("AdvValidLifetime", $._lifetime),
