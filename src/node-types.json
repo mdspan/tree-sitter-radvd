@@ -673,6 +673,10 @@
     "named": false
   },
   {
+    "type": "AdvSNACRouterFlag",
+    "named": false
+  },
+  {
     "type": "AdvSendAdvert",
     "named": false
   },

@@ -34,6 +34,7 @@
   "AdvHomeAgentInfo"
   "AdvHomeAgentFlag"
   "AdvMobRtrSupportFlag"
+  "AdvSNACRouterFlag"
   "RemoveAdvOnExit"
   "UnicastOnly"
   "UnrestrictedUnicast"

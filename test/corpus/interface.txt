@@ -87,6 +87,7 @@ interface eth0 {
     AdvHomeAgentInfo off;
     AdvHomeAgentFlag off;
     AdvMobRtrSupportFlag off;
+    AdvSNACRouterFlag off;
     RemoveAdvOnExit on;
     UnicastOnly off;
     UnrestrictedUnicast off;
@@ -98,6 +99,8 @@ interface eth0 {
 (source_file
   (interface
     name: (string)
+    (interface_option
+      value: (boolean))
     (interface_option
       value: (boolean))
     (interface_option

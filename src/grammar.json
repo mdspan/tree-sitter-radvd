@@ -463,6 +463,23 @@
               "members": [
                 {
                   "type": "STRING",
+                  "value": "AdvSNACRouterFlag"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "value",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
                   "value": "RemoveAdvOnExit"
                 },
                 {

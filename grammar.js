@@ -78,6 +78,7 @@ module.exports = grammar({
       setting("AdvHomeAgentInfo", $.boolean),
       setting("AdvHomeAgentFlag", $.boolean),
       setting("AdvMobRtrSupportFlag", $.boolean),
+      setting("AdvSNACRouterFlag", $.boolean),
       setting("RemoveAdvOnExit", $.boolean),
       setting("UnicastOnly", $.boolean),
       setting("UnrestrictedUnicast", $.boolean),
