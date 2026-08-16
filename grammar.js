@@ -52,6 +52,7 @@ module.exports = grammar({
       $.route,
       $.rdnss,
       $.dnssl,
+      $.dnr,
       $.lowpanco,
       $.abro,
     ),
@@ -188,6 +189,25 @@ module.exports = grammar({
     dnssl_option: $ => seq(choice(
       setting("AdvDNSSLLifetime", $._lifetime),
       setting("FlushDNSSL", $.boolean),
+    ), ";"),
+
+    dnr: $ => seq(
+      "DNR",
+      field("name", $.string),
+      "{",
+      repeat($.dnr_option),
+      "}",
+      ";",
+    ),
+
+    dnr_option: $ => seq(choice(
+      setting("AdvDNRPriority", $.number),
+      setting("AdvDNRLifetime", $._lifetime),
+      setting("AdvDNRAddr", $.ipv6_address),
+      setting("AdvDNRSvcPort", $.number),
+      setting("AdvDNRSvcAlpn", $.string),
+      setting("AdvDNRSvcDohpath", $.string),
+      setting("FlushDNR", $.boolean),
     ), ";"),
 
     lowpanco: $ => seq(

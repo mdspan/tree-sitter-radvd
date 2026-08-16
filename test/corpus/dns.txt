@@ -74,12 +74,51 @@ interface eth0 {
         value: (boolean)))))
 
 ==================
+DNR
+==================
+
+interface eth0 {
+    DNR dns.example.com {
+        AdvDNRPriority 10;
+        AdvDNRLifetime 3600;
+        AdvDNRAddr 2001:db8::53;
+        AdvDNRSvcPort 443;
+        AdvDNRSvcAlpn h2,h3;
+        AdvDNRSvcDohpath "/dns-query{?dns}";
+        FlushDNR off;
+    };
+};
+
+---
+
+(source_file
+  (interface
+    name: (string)
+    (dnr
+      name: (string)
+      (dnr_option
+        value: (number))
+      (dnr_option
+        value: (number))
+      (dnr_option
+        value: (ipv6_address))
+      (dnr_option
+        value: (number))
+      (dnr_option
+        value: (string))
+      (dnr_option
+        value: (string))
+      (dnr_option
+        value: (boolean)))))
+
+==================
 Empty DNS bodies
 ==================
 
 interface eth0 {
     RDNSS 2001:db8::1 {};
     DNSSL example.com {};
+    DNR dns.example.com {};
 };
 
 ---
@@ -90,4 +129,6 @@ interface eth0 {
     (rdnss
       server: (ipv6_address))
     (dnssl
-      suffix: (string))))
+      suffix: (string))
+    (dnr
+      name: (string))))

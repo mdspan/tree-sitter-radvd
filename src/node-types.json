@@ -87,6 +87,64 @@
     }
   },
   {
+    "type": "dnr",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "dnr_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dnr_option",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "infinity",
+            "named": true
+          },
+          {
+            "type": "ipv6_address",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "dnssl",
     "named": true,
     "fields": {
@@ -165,6 +223,10 @@
         },
         {
           "type": "clients",
+          "named": true
+        },
+        {
+          "type": "dnr",
           "named": true
         },
         {
@@ -577,6 +639,30 @@
     "named": false
   },
   {
+    "type": "AdvDNRAddr",
+    "named": false
+  },
+  {
+    "type": "AdvDNRLifetime",
+    "named": false
+  },
+  {
+    "type": "AdvDNRPriority",
+    "named": false
+  },
+  {
+    "type": "AdvDNRSvcAlpn",
+    "named": false
+  },
+  {
+    "type": "AdvDNRSvcDohpath",
+    "named": false
+  },
+  {
+    "type": "AdvDNRSvcPort",
+    "named": false
+  },
+  {
     "type": "AdvDNSSLLifetime",
     "named": false
   },
@@ -705,6 +791,10 @@
     "named": false
   },
   {
+    "type": "DNR",
+    "named": false
+  },
+  {
     "type": "DNSSL",
     "named": false
   },
@@ -714,6 +804,10 @@
   },
   {
     "type": "DeprecatePrefix",
+    "named": false
+  },
+  {
+    "type": "FlushDNR",
     "named": false
   },
   {

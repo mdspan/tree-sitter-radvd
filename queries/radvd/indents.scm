@@ -8,6 +8,7 @@
   (route)
   (rdnss)
   (dnssl)
+  (dnr)
   (lowpanco)
   (abro)
 ] @indent.begin
