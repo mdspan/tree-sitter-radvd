@@ -16,6 +16,7 @@ classifiers = [
 authors = [{ name = "mdspan", email = "256296755+mdspan@users.noreply.github.com" }]
 requires-python = ">=3.10"
 license.text = "MIT"
+readme = "README.md"
 
 [project.urls]
 Homepage = "https://github.com/mdspan/tree-sitter-radvd"
