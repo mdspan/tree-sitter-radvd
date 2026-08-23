@@ -1,5 +1,7 @@
 # tree-sitter-radvd
 
+[![CI](https://github.com/mdspan/tree-sitter-radvd/actions/workflows/ci.yml/badge.svg)](https://github.com/mdspan/tree-sitter-radvd/actions/workflows/ci.yml)
+
 A [tree-sitter](https://tree-sitter.github.io) grammar for
 [`radvd.conf`](https://www.mankier.com/5/radvd.conf) files.
 
